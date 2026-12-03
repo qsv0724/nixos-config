@@ -68,59 +68,69 @@
   };
 
   # XFCE settings
-  xfconf.settings = {
-    xsettings = {
-      "Net/ThemeName" = "catppuccin-mocha-mauve-standard";
-      "Net/IconThemeName" = "Papirus-Dark";
-      "Gtk/CursorThemeName" = "Bibata-Modern-Classic";
-      "Gtk/DecorationLayout" = "menu:minimize,maximize,close";
-    };
-
-    xfwm4 = {
-      "general/theme" = "Default";
-      "general/box-move" = true;
-      "general/box-resize" = true;
-      "general/raise-on-click" = true;
-      "general/tile_on_edge" = true;
-    };
-
-    "xfce4-desktop" = {
-      "backdrop/screen0/monitor0/workspace0/image-path" = "/home/qsv0724/Imagens/Walls/minimal_landscape.jpg";
-      "desktop-icons/show-thumbnails" = true;
-    };
-
-    thunar = {
-      "last-view" = "ThunarIconView";
-      "last-icon-view-zoom-level" = "THUNAR_ZOOM_LEVEL_100_PERCENT";
-      "misc-single-click" = false;
-      "misc-confirm-rename" = false;
-      "misc-parallel-transfers" = true;
-    };
-
-    "xfce4-power-manager" = {
-      "xfce4-power-manager/blank-on-ac" = 0;
-      "xfce4-power-manager/dpms-enabled" = false;
-    };
-
-    # Atalhos de Teclado Globais (Super + teclas e tecla Super solta)
-    "xfce4-keyboard-shortcuts" = {
-      "/commands/custom/<Super>m" = "kitty";
-      "/commands/custom/<Super>w" = "librewolf";
-      "/commands/custom/<Super>e" = "thunar";
-      "/commands/custom/Super_L" = "xfce4-popup-appfinder";
-    };
-
-    # Configuração da barra padrão do XFCE (sem Whiskermenu, usando o menu clássico)
-    "xfce4-panel" = {
-      "plugins" = [ "plugin-1" "plugin-2" "plugin-3" "plugin-4" "plugin-5" ];
-      "plugin-1" = "applicationsmenu"; # Menu padrão do XFCE em vez do whiskermenu
-      "plugin-2" = "tasklist";
-      "plugin-3" = "separator";
-      "plugin-4" = "pager";
-      "plugin-5" = "clock";
-    };
-  };
-  
+  xfconf = {
+      enable = true;
+      settings = {
+        xsettings = {
+          "Net/ThemeName" = "catppuccin-mocha-mauve-standard";
+          "Net/IconThemeName" = "Papirus-Dark";
+          "Gtk/CursorThemeName" = "Bibata-Modern-Classic";
+          "Gtk/DecorationLayout" = "menu:minimize,maximize,close";
+        };
+    
+        xfwm4 = {
+          "general/theme" = "Default";
+          "general/box-move" = true;
+          "general/box-resize" = true;
+          "general/raise-on-click" = true;
+          "general/tile_on_edge" = true;
+        };
+    
+        "xfce4-desktop" = {
+          "backdrop/screen0/monitor0/workspace0/image-path" = "/home/qsv0724/Imagens/Walls/minimal_landscape.jpg";
+          "desktop-icons/show-thumbnails" = true;
+        };
+    
+        thunar = {
+          "last-view" = "ThunarIconView";
+          "last-icon-view-zoom-level" = "THUNAR_ZOOM_LEVEL_100_PERCENT";
+          "misc-single-click" = false;
+          "misc-confirm-rename" = false;
+          "misc-parallel-transfers" = true;
+        };
+    
+        "xfce4-power-manager" = {
+          "xfce4-power-manager/blank-on-ac" = 0;
+          "xfce4-power-manager/dpms-enabled" = false;
+        };
+    
+        # Atalhos: override evita que o XFCE reintroduza padrões conflitantes
+        "xfce4-keyboard-shortcuts" = {
+          "commands/custom/override" = true;
+          "xfwm4/custom/override" = true;
+          "/commands/custom/<Super>m" = "kitty";
+          "/commands/custom/<Super>w" = "librewolf";
+          "/commands/custom/<Super>e" = "thunar";
+          "/commands/custom/Super_L" = "xfce4-popup-appfinder";
+        };
+    
+        # Painel: formato correto para o Home Manager
+        "xfce4-panel" = {
+          "configver" = 2;
+          "panels/dark-mode" = true;
+          "panels/panel-1/plugin-ids" = [ 1 2 3 4 5 ];
+          "panels/panel-1/position" = "p=6;x=0;y=0";
+          "panels/panel-1/position-locked" = true;
+          "panels/panel-1/size" = 32;
+    
+          "plugins/plugin-1" = "applicationsmenu";
+          "plugins/plugin-2" = "tasklist";
+          "plugins/plugin-3" = "separator";
+          "plugins/plugin-4" = "pager";
+          "plugins/plugin-5" = "clock";
+        };
+      };
+    };  
   # librewolf settings
   programs.librewolf = {
       enable = true;
@@ -182,6 +192,14 @@
             {
               name = "Gemini";
               url = "https://gemini.google.com";
+            }
+            {
+              name = "Gmail";
+              url = "https://mail.google.com/mail/u/0/?hl=pt-BR#inbox";
+            }
+            {
+              name = "GitHub";
+              url = "https://github.com/";
             }
             {
               name = "DeepSeek";
