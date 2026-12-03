@@ -107,8 +107,8 @@ in
     librewolf
     git
     gh
-    plank
     vscodium
+    steam
   ];
 
   fonts.packages = with pkgs; [
