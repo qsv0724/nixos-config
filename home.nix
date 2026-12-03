@@ -121,7 +121,7 @@
           "panels/panel-1/plugin-ids" = [ 1 2 3 4 5 ];
           "panels/panel-1/position" = "p=6;x=0;y=0";
           "panels/panel-1/position-locked" = true;
-          "panels/panel-1/size" = 32;
+          "panels/panel-1/size" = 24;
     
           "plugins/plugin-1" = "applicationsmenu";
           "plugins/plugin-2" = "tasklist";
