@@ -104,14 +104,23 @@
           "xfce4-power-manager/dpms-enabled" = false;
         };
     
-        # Atalhos: override evita que o XFCE reintroduza padrões conflitantes
-        "xfce4-keyboard-shortcuts" = {
+       # Atalhos: override evita que o XFCE reintroduza padrões conflitantes
+       "xfce4-keyboard-shortcuts" = {
           "commands/custom/override" = true;
           "xfwm4/custom/override" = true;
-          "/commands/custom/<Super>m" = "kitty";
-          "/commands/custom/<Super>w" = "librewolf";
-          "/commands/custom/<Super>e" = "thunar";
-          "/commands/custom/Super_L" = "xfce4-popup-appfinder";
+        
+          # Desativar explicitamente os atalhos padrão que podem estar ocupando suas teclas
+          "commands/default/<Super>m" = null;
+          "commands/default/<Super>w" = null;
+          "xfwm4/default/<Super>m" = null;
+          "xfwm4/default/<Super>w" = null;
+        
+          # Seus atalhos personalizados
+          "commands/custom/<Super>m" = "kitty";
+          "commands/custom/<Super>w" = "librewolf";
+          "commands/custom/<Super>e" = "thunar";
+          "commands/custom/Super_L" = "xfce4-popup-appfinder";
+          "commands/custom/<Shift><Super>l" = "xfce4-session-logout";
         };
     
         # Painel: formato correto para o Home Manager
