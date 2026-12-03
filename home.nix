@@ -119,7 +119,7 @@
           "commands/custom/<Super>m" = "kitty";
           "commands/custom/<Super>w" = "librewolf";
           "commands/custom/<Super>e" = "thunar";
-          "commands/custom/Super_L" = "xfce4-popup-appfinder";
+          "commands/custom/Super_L" = "xfce4-appfinder";
           "commands/custom/<Shift><Super>l" = "xfce4-session-logout";
         };
     
